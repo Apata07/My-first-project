@@ -1,0 +1,680 @@
+<!-- frontend/index.html -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>African Cuisine | Authentic African & Continental Dining</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#E85D04',
+                            dark: '#2C1810',
+                            cream: '#FFF8F0',
+                            brown: '#8B4513',
+                            gold: '#D4A574',
+                            terracotta: '#BC6C25'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'pattern': "url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23E85D04\" fill-opacity=\"0.05\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .menu-item-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .menu-item-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .menu-item-card:hover .menu-image {
+            transform: scale(1.1);
+        }
+        
+        .menu-image {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #E85D04;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #E85D04 0%, #BC6C25 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(232, 93, 4, 0.3);
+        }
+        
+        .testimonial-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .input-field {
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            border-color: #E85D04;
+            box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.1);
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .parallax-bg {
+                background-attachment: scroll;
+            }
+        }
+
+        .logo-spin {
+            animation: spin-slow 20s linear infinite;
+        }
+        
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .logo-pulse {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(232, 93, 4, 0.5)); }
+            50% { filter: drop-shadow(0 0 20px rgba(232, 93, 4, 0.8)); }
+        }
+
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid #E85D04;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-brand-cream overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <!-- Animated Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="relative w-12 h-12">
+                        <svg viewBox="0 0 100 100" class="w-full h-full logo-pulse">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#E85D04" stroke-width="3" class="logo-spin" style="transform-origin: center;"/>
+                            <circle cx="50" cy="50" r="35" fill="#2C1810" opacity="0.9"/>
+                            <path d="M35 40 Q35 25 50 25 Q65 25 65 40 L65 45 L35 45 Z" fill="#FFF8F0"/>
+                            <rect x="35" y="45" width="30" height="5" fill="#E85D04"/>
+                            <ellipse cx="50" cy="65" rx="25" ry="8" fill="#D4A574"/>
+                            <ellipse cx="50" cy="63" rx="20" ry="6" fill="#FFF8F0"/>
+                            <path d="M45 20 Q50 10 45 5" stroke="#E85D04" stroke-width="2" fill="none" opacity="0.8">
+                                <animate attributeName="d" values="M45 20 Q50 10 45 5;M45 18 Q40 8 45 3;M45 20 Q50 10 45 5" dur="3s" repeatCount="indefinite"/>
+                            </path>
+                            <path d="M55 20 Q60 10 55 5" stroke="#E85D04" stroke-width="2" fill="none" opacity="0.8">
+                                <animate attributeName="d" values="M55 20 Q60 10 55 5;M55 18 Q50 8 55 3;M55 20 Q60 10 55 5" dur="3s" repeatCount="indefinite" begin="1s"/>
+                            </path>
+                            <line x1="25" y1="75" x2="75" y2="25" stroke="#E85D04" stroke-width="2" opacity="0.6"/>
+                            <line x1="75" y1="75" x2="25" y2="25" stroke="#E85D04" stroke-width="2" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl font-bold text-white group-hover:text-brand-orange transition-colors leading-none">African Cuisine</span>
+                        <span class="text-xs text-brand-gold tracking-widest uppercase">Est. 2009</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-white font-medium hover:text-brand-orange transition-colors">Home</a>
+                    <a href="#menu" class="nav-link text-white font-medium hover:text-brand-orange transition-colors">Menu</a>
+                    <a href="#about" class="nav-link text-white font-medium hover:text-brand-orange transition-colors">About</a>
+                    <a href="#reservations" class="nav-link text-white font-medium hover:text-brand-orange transition-colors">Reservations</a>
+                    <a href="#contact" class="nav-link text-white font-medium hover:text-brand-orange transition-colors">Contact</a>
+                    <a href="#reservations" class="btn-primary px-6 py-2 rounded-full text-white font-medium">Book a Table</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-80 h-full bg-brand-dark shadow-2xl z-50 p-8">
+            <button id="close-menu" class="absolute top-4 right-4 text-white hover:text-brand-orange">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="flex flex-col space-y-6 mt-12">
+                <a href="#home" class="text-white text-xl font-medium hover:text-brand-orange transition-colors">Home</a>
+                <a href="#menu" class="text-white text-xl font-medium hover:text-brand-orange transition-colors">Menu</a>
+                <a href="#about" class="text-white text-xl font-medium hover:text-brand-orange transition-colors">About</a>
+                <a href="#reservations" class="text-white text-xl font-medium hover:text-brand-orange transition-colors">Reservations</a>
+                <a href="#contact" class="text-white text-xl font-medium hover:text-brand-orange transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://kimi-web-img.moonshot.cn/img/cdn.makifaa.com/d6ccdf1d3b55833a87465182a24f44c720507225.jpg" alt="Cozy African Restaurant Interior" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-brand-dark/90"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="mb-6 inline-block">
+                <span class="text-brand-orange font-medium tracking-widest uppercase text-sm md:text-base reveal">Welcome to</span>
+            </div>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 text-shadow reveal">
+                African <span class="text-brand-orange">Cuisine</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-10 max-w-2xl mx-auto font-light reveal">
+                Where authentic African flavors meet continental elegance. Experience the warmth of home in every dish.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
+                <a href="#menu" class="btn-primary px-8 py-4 rounded-full text-white font-medium text-lg inline-flex items-center justify-center gap-2 group">
+                    View Menu
+                    <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#reservations" class="px-8 py-4 rounded-full border-2 border-white text-white font-medium text-lg hover:bg-white hover:text-brand-dark transition-all inline-flex items-center justify-center gap-2">
+                    Reserve Table
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-white/70"></i>
+        </div>
+    </section>
+
+    <!-- Featured Dishes Section -->
+    <section id="menu" class="py-24 bg-brand-cream bg-pattern relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 bg-brand-orange/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-orange font-medium tracking-widest uppercase text-sm">Our Specialties</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-brand-dark mt-2 mb-4">Featured Dishes</h2>
+                <div class="w-24 h-1 bg-brand-orange mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Discover our chef's selection of authentic African and continental favorites, prepared with love and the finest ingredients.</p>
+            </div>
+            
+            <!-- Dynamic Menu Container -->
+            <div id="featured-menu-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Loading State -->
+                <div class="col-span-3 flex justify-center py-12">
+                    <div class="loader"></div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 reveal">
+                <a href="#" class="inline-flex items-center gap-2 text-brand-orange font-medium hover:text-brand-dark transition-colors border-b-2 border-brand-orange hover:border-brand-dark pb-1">
+                    View Full Menu
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative reveal">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-orange/20 rounded-full blur-xl"></div>
+                    <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-brand-gold/20 rounded-full blur-xl"></div>
+                    <div class="relative grid grid-cols-2 gap-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/i0.wp.com/e17c92c8254d1958b8e6f7ab96f68c909a2d0234.jpg" alt="Restaurant Interior" class="rounded-2xl shadow-2xl w-full h-64 object-cover transform translate-y-8">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80" alt="Chef Cooking" class="rounded-2xl shadow-2xl w-full h-64 object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-brand-orange text-white px-8 py-4 rounded-xl shadow-xl">
+                        <div class="text-center">
+                            <span class="block text-3xl font-bold font-serif">15+</span>
+                            <span class="text-sm">Years of Excellence</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal">
+                    <span class="text-brand-orange font-medium tracking-widest uppercase text-sm">Our Story</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-brand-dark mt-2 mb-6">A Taste of Home, Away From Home</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Founded in 2009 by Chef Busayo Adeyemi, African Cuisine began as a small family kitchen with a simple mission: to share the authentic flavors of West Africa with the world while embracing the sophistication of continental cuisine.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Every dish tells a story of tradition passed down through generations, combined with modern culinary techniques. Our cozy, stylish environment reflects the warmth of African hospitality—where every guest is family and every meal is a celebration.
+                    </p>
+                    
+                    <div class="grid grid-cols-3 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-brand-orange/10 rounded-full flex items-center justify-center mx-auto mb-2 text-brand-orange">
+                                <i data-lucide="utensils" class="w-6 h-6"></i>
+                            </div>
+                            <span class="font-bold text-brand-dark block">50+</span>
+                            <span class="text-sm text-gray-600">Dishes</span>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-brand-orange/10 rounded-full flex items-center justify-center mx-auto mb-2 text-brand-orange">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <span class="font-bold text-brand-dark block">10k+</span>
+                            <span class="text-sm text-gray-600">Guests</span>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-brand-orange/10 rounded-full flex items-center justify-center mx-auto mb-2 text-brand-orange">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <span class="font-bold text-brand-dark block">12</span>
+                            <span class="text-sm text-gray-600">Awards</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="btn-primary px-8 py-3 rounded-full text-white font-medium inline-flex items-center gap-2">
+                        Learn More About Us
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 bg-brand-dark relative overflow-hidden parallax-bg" style="background-image: linear-gradient(rgba(44, 24, 16, 0.95), rgba(44, 24, 16, 0.95)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=80');">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-orange font-medium tracking-widest uppercase text-sm">Testimonials</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mt-2 mb-4">What Our Guests Say</h2>
+                <div class="w-24 h-1 bg-brand-orange mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 reveal">
+                    <div class="flex text-brand-orange mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-200 mb-6 italic">"The jollof rice here is absolutely legendary! It tastes just like my grandmother's cooking back in Lagos. The atmosphere is warm and inviting—my new favorite spot in the city."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-brand-orange rounded-full flex items-center justify-center text-white font-bold">A</div>
+                        <div>
+                            <h4 class="text-white font-medium">Amara Johnson</h4>
+                            <p class="text-gray-400 text-sm">Food Blogger</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 reveal">
+                    <div class="flex text-brand-orange mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-200 mb-6 italic">"Finally, authentic African cuisine with a modern twist! The grilled tilapia was perfectly seasoned and the service was impeccable. Highly recommend for date nights."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-brand-gold rounded-full flex items-center justify-center text-brand-dark font-bold">M</div>
+                        <div>
+                            <h4 class="text-white font-medium">Michael Chen</h4>
+                            <p class="text-gray-400 text-sm">Regular Customer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 reveal">
+                    <div class="flex text-brand-orange mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-200 mb-6 italic">"African Cuisine brings the perfect fusion of African and continental dishes. The ambiance is sophisticated yet cozy. A must-visit for anyone who loves good food!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-brand-terracotta rounded-full flex items-center justify-center text-white font-bold">S</div>
+                        <div>
+                            <h4 class="text-white font-medium">Sarah Williams</h4>
+                            <p class="text-gray-400 text-sm">Restaurant Critic</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservations" class="py-24 bg-brand-cream bg-pattern relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden reveal">
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <div class="bg-brand-orange p-12 text-white flex flex-col justify-center">
+                        <h3 class="font-serif text-3xl font-bold mb-4">Make a Reservation</h3>
+                        <p class="mb-8 text-white/90">Book your table now and experience the finest African and continental cuisine in a cozy atmosphere.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                                <span>Mon-Sun: 11:00 AM - 10:00 PM</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                                <span>+1 (555) 123-4567</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                                <span>hello@africancuisine.com</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-8 md:p-12">
+                        <form id="reservation-form" class="space-y-6">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                                    <input type="date" required class="input-field w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Time</label>
+                                    <select required class="input-field w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none">
+                                        <option>11:00 AM</option>
+                                        <option>12:00 PM</option>
+                                        <option>1:00 PM</option>
+                                        <option>2:00 PM</option>
+                                        <option>6:00 PM</option>
+                                        <option>7:00 PM</option>
+                                        <option>8:00 PM</option>
+                                        <option>9:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Guests</label>
+                                    <select required class="input-field w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none">
+                                        <option>2 People</option>
+                                        <option>3 People</option>
+                                        <option>4 People</option>
+                                        <option>5-6 People</option>
+                                        <option>7+ People</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                                    <input type="text" placeholder="Your name" required class="input-field w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" placeholder="your@email.com" required class="input-field w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Special Requests</label>
+                                <textarea rows="3" placeholder="Any dietary requirements or special occasions..." class="input-field w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none resize-none"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary w-full py-4 rounded-lg text-white font-medium text-lg flex items-center justify-center gap-2">
+                                Confirm Reservation
+                                <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <span class="text-brand-orange font-medium tracking-widest uppercase text-sm">Get in Touch</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-brand-dark mt-2 mb-6">Visit Us Today</h2>
+                    <p class="text-gray-600 mb-8">Located in the heart of the city, African Cuisine is easily accessible and ready to welcome you with open arms and delicious food.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-brand-orange/10 rounded-full flex items-center justify-center text-brand-orange flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark mb-1">Address</h4>
+                                <p class="text-gray-600">123 Culinary Avenue, Foodie District<br>New York, NY 10001</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-brand-orange/10 rounded-full flex items-center justify-center text-brand-orange flex-shrink-0">
+                                <i data-lucide="phone" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark mb-1">Phone</h4>
+                                <p class="text-gray-600">+1 (555) 123-4567<br>+1 (555) 987-6543</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-brand-orange/10 rounded-full flex items-center justify-center text-brand-orange flex-shrink-0">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark mb-1">Email</h4>
+                                <p class="text-gray-600">hello@africancuisine.com<br>reservations@africancuisine.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-brand-dark rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-brand-dark rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-brand-dark rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="reveal">
+                    <form id="contact-form" class="bg-brand-cream p-8 rounded-2xl space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                            <input type="text" name="name" required class="input-field w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" required class="input-field w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                            <input type="text" name="subject" required class="input-field w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea rows="4" required class="input-field w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none resize-none bg-white"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full py-3 rounded-lg text-white font-medium">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <!-- Footer Logo -->
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#E85D04" stroke-width="3"/>
+                                <circle cx="50" cy="50" r="35" fill="#2C1810" opacity="0.9"/>
+                                <path d="M35 40 Q35 25 50 25 Q65 25 65 40 L65 45 L35 45 Z" fill="#FFF8F0"/>
+                                <rect x="35" y="45" width="30" height="5" fill="#E85D04"/>
+                                <ellipse cx="50" cy="65" rx="25" ry="8" fill="#D4A574"/>
+                                <ellipse cx="50" cy="63" rx="20" ry="6" fill="#FFF8F0"/>
+                                <line x1="25" y1="75" x2="75" y2="25" stroke="#E85D04" stroke-width="2" opacity="0.6"/>
+                                <line x1="75" y1="75" x2="25" y2="25" stroke="#E85D04" stroke-width="2" opacity="0.6"/>
+                            </svg>
+                        </div>
+                        <span class="font-serif text-xl font-bold">African Cuisine</span>
+                    </div>
+                    <p class="text-gray-400 max-w-sm mb-6">Authentic African and continental cuisine served with love in a cozy, stylish environment. Taste the tradition, savor the innovation.</p>
+                    
+                    <!-- Newsletter -->
+                    <form id="newsletter-form" class="flex gap-2">
+                        <input type="email" placeholder="Enter your email" required class="flex-1 px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-brand-orange">
+                        <button type="submit" class="btn-primary px-4 py-2 rounded-lg">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4 text-brand-orange">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#menu" class="hover:text-white transition-colors">Menu</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#reservations" class="hover:text-white transition-colors">Reservations</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4 text-brand-orange">Opening Hours</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex justify-between"><span>Mon-Thu</span> <span>11am - 10pm</span></li>
+                        <li class="flex justify-between"><span>Fri-Sat</span> <span>11am - 11pm</span></li>
+                        <li class="flex justify-between"><span>Sunday</span> <span>12pm - 9pm</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-400 text-sm">&copy; 2024 African Cuisine. All rights reserved.</p>
+                <div class="flex gap-6 text-sm text-gray-400">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-md mx-4 text-center transform scale-95 transition-transform">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 text-green-600">
+                <i data-lucide="check" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-brand-dark mb-2">Reservation Confirmed!</h3>
+            <p class="text-gray-600 mb-6">Thank you for choosing African Cuisine. We've sent a confirmation email with your reservation details.</p>
+            <button onclick="closeModal()" class="btn-primary px-8 py-3 rounded-full text-white font-medium w-full">Close</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
